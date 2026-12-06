@@ -68,3 +68,10 @@ docker run --rm --name osrr_corridor -e ROS_DOMAIN_ID=139 osrr/alexglzg__corrido
 docker run --rm -e ROS_DOMAIN_ID=139 -e DEMO_MAPS="large_rooms/map_18" -e QUERIES=20 -e RUN_TESTS=0 \
     osrr/alexglzg__corridor_navigation:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/alexglzg__corridor_navigation:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/alexglzg__corridor_navigation:demo osrr/alexglzg__corridor_navigation:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
