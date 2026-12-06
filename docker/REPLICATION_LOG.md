@@ -10,17 +10,17 @@ ros: ROS 2 Jazzy
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/demo.launch.py, docker/demo_client.py, docker/bench_corridor_gen.py, docker/entrypoint.sh
 base_image: ros:jazzy-ros-base
-gpu_required: no
+gpu_required: "no"
 data: bundled (8 small_rooms, 12 large_rooms HouseExpo, 5 testmaps occupancy maps)
 demo: offline corridor-generation benchmark on all 25 bundled maps + headless ROS 2 pipeline (map_server -> corridor_generator_node -> planner_node) on 8 maps with 15 random start/goal pose queries each, trajectories checked against the map; colcon test
 run_command: docker build --progress=plain -t osrr/alexglzg__corridor_navigation:demo . && docker run --rm --name osrr_corridor -e ROS_DOMAIN_ID=139 osrr/alexglzg__corridor_navigation:demo
 result: success
-result_detail: corridor gen 24/25 maps (large 15-27 rects, 100 ms; paper 11-27, 169 ms); 70/120 random queries planned, 0 collisions, planning 21.7/25.1/26.3 ms short/medium/long (paper 19.2/22.2/26.7); 42% queries fail in kappa planner (narrow doors); colcon lint 7/13 fail (reviewer: 42% of random queries failed in the external kappa planner; the paper reports no success rate, so this is noted, not counted against it)
+result_detail: "corridor gen 24/25 maps (large 15-27 rects, 100 ms; paper 11-27, 169 ms); 70/120 random queries planned, 0 collisions, planning 21.7/25.1/26.3 ms short/medium/long (paper 19.2/22.2/26.7); 42% queries fail in kappa planner (narrow doors); colcon lint 7/13 fail (reviewer: 42% of random queries failed in the external kappa planner; the paper reports no success rate, so this is noted, not counted against it)"
 fixes: kappa-motion-planner (external, no releases) pinned to paper-version branch 44a749e because the commit contemporaneous with repo HEAD (7e898f6) crashes on most queries; headless launch without RViz; RViz 2D pose/goal clicks replaced by a query client (/initialpose, /goal_pose, /rosout parsing)
 image_size: 2.2 GB
 build_minutes: 3
 work_minutes: 60
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
