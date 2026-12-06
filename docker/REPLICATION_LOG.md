@@ -117,7 +117,8 @@ of any path pose >= 0.196 m (robot half-width 0.17 m); end-pose error <= 0.10 m 
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2026/repos/alexglzg__corridor_navigation
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/alexglzg__corridor_navigation.git
+cd alexglzg__corridor_navigation
 docker build --progress=plain -t osrr/alexglzg__corridor_navigation:demo .
 docker run --rm --name osrr_corridor -e ROS_DOMAIN_ID=139 osrr/alexglzg__corridor_navigation:demo
 # subsets / options
